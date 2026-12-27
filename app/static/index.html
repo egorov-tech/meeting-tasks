@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Поручения из встреч</title>
+    <meta
+      name="description"
+      content="Проверьте поручения по исходным репликам встречи, уточните исполнителей и сроки, скопируйте готовый список."
+    />
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand"><img src="logo.svg" alt="" width="34" height="34" />Поручения из встреч</div>
+        <a
+          class="source"
+          href="https://github.com/egorov-tech/meeting-tasks"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" /></svg
+          >GitHub
+        </a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="info">
+          <div class="pick">
+            <h1 id="heading">Загрузка встречи…</h1>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            <select id="example" aria-label="Выбрать пример встречи"></select>
+          </div>
+          <div class="meta" id="meta"></div>
+        </div>
+        <button id="edit" class="outline" type="button"></button>
+      </div>
+      <p id="status" role="status"></p>
+      <form id="form" hidden>
+        <h2>Текст встречи</h2>
+        <label for="text"
+          >Начинайте каждую реплику с новой строки. Перед ней укажите имя и двоеточие.</label
+        >
+        <textarea
+          id="text"
+          rows="10"
+          minlength="20"
+          maxlength="60000"
+          required
+          placeholder="Ольга: Павел, пришли смету до пятницы.&#10;Павел: Хорошо, пришлю."
+        ></textarea>
+        <p class="notice">
+          При разборе текст отправится поставщику модели, настроенному на сервере. Используйте данные,
+          которыми можно делиться.
+        </p>
+        <div class="send">
+          <label>Дата встречи<input id="date" type="date" required /></label>
+          <button id="run" class="primary" type="submit">Найти поручения</button>
+        </div>
+      </form>
+      <div id="workspace">
+        <nav aria-label="Раздел встречи">
+          <button id="to-lines">Расшифровка</button>
+          <button id="to-tasks">Поручения</button>
+        </nav>
+        <div class="desk">
+          <section id="talk" aria-labelledby="talk-title">
+            <div class="bar">
+              <h2 id="talk-title">Расшифровка</h2>
+              <span class="count" id="nlines"></span>
+            </div>
+            <ol id="lines"></ol>
+          </section>
+          <section id="tasks" aria-labelledby="tasks-title">
+            <div class="bar">
+              <h2 id="tasks-title">Поручения</h2>
+              <span class="count" id="ntasks"></span>
+              <button
+                id="copy"
+                class="primary"
+                type="button"
+                aria-label="Скопировать готовые поручения"
+              ></button>
+            </div>
+            <div class="results">
+              <div id="review"></div>
+              <div id="ready"></div>
+              <div id="empty" hidden>
+                <h3>Поручений нет</h3>
+                <p>В этом разговоре не осталось задач для передачи.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="tip">
+          Выберите поручение, чтобы увидеть исходную реплику. В буфер попадают только готовые поручения.
+        </p>
+      </div>
+      <div id="feedback" role="status"></div>
+      <dialog id="manual">
+        <h2>Готовые поручения</h2>
+        <p>Автоматическое копирование недоступно. Скопируйте выделенный текст.</p>
+        <textarea readonly aria-label="Список для копирования" rows="7"></textarea>
+        <form method="dialog"><button class="primary">Закрыть</button></form>
+      </dialog>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
