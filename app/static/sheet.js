@@ -69,12 +69,21 @@ function drawTask(task) {
     unclear ? el("span", { className: "why" }, task.reasons.join(". ") + ".") : null,
   );
   row.setAttribute("aria-expanded", String(open));
+  const content = el("div", {}, open ? drawSource(task) : null);
+  const panel = el("div", { className: "task-body", inert: !open }, content);
   row.onclick = () => {
-    opened.has(task) ? opened.delete(task) : opened.add(task);
-    if (editing === task) editing = null;
-    redraw(task);
+    const expand = !opened.has(task);
+    if (expand) {
+      opened.add(task);
+      content.replaceChildren(drawSource(task));
+    } else {
+      opened.delete(task);
+      if (editing === task) editing = null;
+    }
+    row.setAttribute("aria-expanded", String(expand));
+    panel.inert = !expand;
   };
-  const article = el("article", { className: "task" }, el("h3", {}, row), open ? drawSource(task) : null);
+  const article = el("article", { className: "task" }, el("h3", {}, row), panel);
   article.dataset.task = meeting.tasks.indexOf(task);
   return article;
 }
