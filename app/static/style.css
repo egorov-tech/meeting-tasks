@@ -463,6 +463,13 @@ dialog p {
   text-align: center;
   margin: 18px auto 24px;
 }
+#demo {
+  text-align: left;
+  margin: 0 0 18px;
+}
+#demo a {
+  color: inherit;
+}
 #status:not(:empty) {
   padding: 13px 16px;
   background: #fff0eb;
