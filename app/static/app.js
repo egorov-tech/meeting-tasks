@@ -209,7 +209,7 @@ function showForm(open) {
   $("status").textContent = "";
   $("form").hidden = !open;
   $("workspace").hidden = open;
-  $("edit").replaceChildren(icon(open ? "back" : "plus"), open ? "Назад" : "Свой текст");
+  $("edit")?.replaceChildren(icon(open ? "back" : "plus"), open ? "Назад" : "Свой текст");
   $("heading").textContent = open ? "Новая встреча" : state.title;
   $("meta").hidden = open;
   $("example").hidden = open;
@@ -287,6 +287,12 @@ $("copy").onclick = async () => {
   }
 };
 
+// На GitHub Pages сервера с моделью нет, поэтому там только готовые примеры
+if (location.hostname.endsWith("github.io")) {
+  $("edit").remove();
+  $("demo").hidden = false;
+}
+
 const now = new Date();
 $("date").value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 try {
@@ -304,5 +310,6 @@ try {
 } catch {
   $("status").textContent = "Не удалось открыть примеры. Обновите страницу.";
   $("heading").textContent = "Примеры недоступны";
-  $("workspace").hidden = $("edit").hidden = $("example").hidden = true;
+  $("workspace").hidden = $("example").hidden = true;
+  $("edit")?.remove();
 }
