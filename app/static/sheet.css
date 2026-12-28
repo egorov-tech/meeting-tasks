@@ -53,11 +53,26 @@ h1 {
   justify-content: end;
 }
 .tools .field {
-  flex: 0 0 15rem;
+  flex: 0 0 16rem;
+  min-width: 0;
   color: var(--soft);
 }
-.tools select {
-  color: var(--ink);
+.tools .choice {
+  --choice-ink: var(--ink);
+  --choice-bg: var(--field);
+  --choice-border: var(--ink);
+  --choice-tint: var(--pen-bg);
+  --choice-focus: var(--pen);
+  --choice-height: var(--target);
+  font-size: 1rem;
+}
+.tools .choice-menu {
+  left: 0;
+  right: auto;
+  max-width: min(22rem, 100vw - 2 * var(--side));
+}
+.tools .choice-control {
+  min-height: max(2.875rem, var(--target));
 }
 .tools .link {
   margin-inline: auto 0;
@@ -246,13 +261,22 @@ footer p {
     margin: 0;
   }
 }
+@media (max-width: 24em) {
+  .top { gap: .5rem; font-size: .875rem; }
+  .top a { white-space: nowrap; }
+}
 @media (max-width: 47.5em) {
   .frame {
     border-inline: 0;
   }
   .tools {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
     gap: 0.75rem;
+  }
+  .tools .link {
+    justify-self: center;
   }
   .tools .button {
     text-align: center;

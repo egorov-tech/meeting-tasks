@@ -1,3 +1,4 @@
+import { enhanceChoice } from "./choice.js";
 import { parseDate, showDate, today } from "./dates.js";
 import { $, hideNotice, notify } from "./dom.js";
 import { draw, readyTasks, showMeeting } from "./sheet.js";
@@ -6,6 +7,7 @@ import { draw, readyTasks, showMeeting } from "./sheet.js";
 const demo = location.hostname.endsWith("github.io");
 
 let current;
+let examplePicker;
 
 function open(data) {
   current = data;
@@ -68,6 +70,7 @@ $("form").onsubmit = async (event) => {
       throw new Error(typeof data?.detail === "string" ? data.detail : "Проверьте настройки сервера и модели");
     }
     $("example").value = "";
+    examplePicker.sync();
     open({ ...data, date, title: "Моя встреча" });
     $("heading").focus();
   } catch (error) {
@@ -105,6 +108,7 @@ try {
   $("example").append(placeholder, ...examples.map((item, index) => new Option(item.title, index)));
   $("example").onchange = () => open(examples[$("example").value]);
   $("example").value = "0";
+  examplePicker = enhanceChoice($("example"), "Встреча");
   open(examples[0]);
 } catch {
   $("heading").textContent = "Встречи не открылись";

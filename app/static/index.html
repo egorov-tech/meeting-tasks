@@ -13,6 +13,7 @@
     <link rel="preload" href="fonts/sofia-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="choice.css" />
     <link rel="stylesheet" href="sheet.css" />
   </head>
   <body>
@@ -28,7 +29,10 @@
             <p class="lead" id="lead"></p>
           </div>
           <div class="tools" id="tools" hidden>
-            <label class="field">Встреча<select id="example"></select></label>
+            <div class="field">
+              <span id="example-label">Встреча</span>
+              <div class="choice"><select id="example" aria-labelledby="example-label"></select></div>
+            </div>
             <button class="button" id="copy" type="button">Скопировать готовые</button>
             <button class="link" id="own" type="button">Разобрать свой текст</button>
           </div>
