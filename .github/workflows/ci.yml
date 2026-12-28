@@ -40,12 +40,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && cd app/static && cp -r index.html base.css choice.css choice.js sheet.css app.js sheet.js dates.js dom.js mark.svg mark-32.png apple-touch-icon.png examples.json fonts ../../site
+      - run: mkdir site && cd app/static && cp -r index.html base.css choice.css choice.js sheet.css app.js sheet.js csv.js dates.js dom.js mark.svg mark-32.png apple-touch-icon.png examples.json fonts ../../site
       - name: Check packaged icons
         run: |
           for icon in mark.svg mark-32.png apple-touch-icon.png; do
             test -s "site/$icon"
             grep -Fq "href=\"$icon\"" site/index.html
+          done
+      - name: Check packaged modules
+        run: |
+          for module in $(grep -hoE 'from "\./[^"]+"' site/*.js | cut -d'"' -f2 | sort -u); do
+            test -s "site/$module" || { echo "В сборке нет $module"; exit 1; }
           done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
