@@ -1,0 +1,244 @@
+/* Шрифты, цвета и общие элементы */
+@font-face {
+  font-family: Onest;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest-400-cyrillic.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/onest-400-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest-600-cyrillic.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/onest-600-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: Sofia;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/sofia-800-cyrillic.woff2) format("woff2");
+  unicode-range: U+0401, U+0410-0451, U+2116;
+}
+@font-face {
+  font-family: Sofia;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/sofia-800-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+:root {
+  --ink: #10141a;
+  --soft: #4a5665;
+  --paper: #eef1f4;
+  --page: #dde3e9;
+  --field: #fff;
+  --rule: #10141a2e;
+  --pen: #1d3fb8;
+  --pen-bg: #d5dcf4;
+  --red: #a8261c;
+  --display: Sofia, Onest, "Arial Narrow", sans-serif;
+  --text: Onest, system-ui, sans-serif;
+  --side: 2rem;
+  --target: 2.75rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+html {
+  font-size: clamp(100%, 0.25rem + 0.8333vw, 137.5%);
+  scroll-padding-block: 2rem;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  font: 400 1rem/1.5 var(--text);
+  color: var(--ink);
+  background: var(--page);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+}
+h1:focus {
+  outline: none;
+}
+
+.button {
+  min-height: var(--target);
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s var(--ease-out);
+}
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.link {
+  min-height: var(--target);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--pen);
+  }
+  .link:hover,
+  a:hover {
+    color: var(--pen);
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  background: var(--field);
+  border: 1px solid var(--ink);
+}
+textarea {
+  display: block;
+  resize: vertical;
+}
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background: var(--field)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2310141a' stroke-width='1.5' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.8rem center / 0.75rem;
+}
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.why {
+  color: var(--red);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+}
+
+.notice {
+  position: fixed;
+  inset: auto auto 1.5rem 50%;
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  min-height: var(--target);
+  padding: 0.25rem 1.25rem;
+  color: #fff;
+  background: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0.5rem);
+  transition:
+    opacity 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out),
+    visibility 0.18s;
+}
+.notice.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.notice .link:hover {
+  color: inherit;
+}
+.notice :focus-visible {
+  outline-color: #fff;
+}
+dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+dialog::backdrop {
+  background: #10141a99;
+}
+dialog h2 {
+  font: 800 2.25rem/1 var(--display);
+}
+dialog p,
+dialog textarea {
+  margin-block: 0.75rem 1rem;
+}
+
+@media (max-width: 47.5em) {
+  :root {
+    --side: 1.125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+  .notice,
+  .notice.on {
+    transform: translate(-50%, 0);
+  }
+}

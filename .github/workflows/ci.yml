@@ -20,6 +20,10 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test tests/*.test.mjs
 
   # Демо показывает разобранные примеры, модель и ключи в нём не участвуют
   demo:
@@ -36,7 +40,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && cd app/static && cp index.html app.js style.css logo.svg examples.json ../../site
+      - run: mkdir site && cd app/static && cp -r index.html base.css sheet.css app.js sheet.js dates.js dom.js logo.svg examples.json fonts ../../site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

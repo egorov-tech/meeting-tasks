@@ -6,114 +6,82 @@
     <title>Поручения из встреч</title>
     <meta
       name="description"
-      content="Проверьте поручения по исходным репликам встречи, уточните исполнителей и сроки, скопируйте готовый список."
+      content="Кто что пообещал на встрече. Каждое поручение связано с репликой, спорное ждёт решения человека."
     />
+    <meta name="theme-color" content="#eef1f4" />
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" href="fonts/sofia-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="sheet.css" />
   </head>
   <body>
-    <header>
-      <div class="wrap top">
-        <div class="brand"><img src="logo.svg" alt="" width="34" height="34" />Поручения из встреч</div>
-        <a
-          class="source"
-          href="https://github.com/egorov-tech/meeting-tasks"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" /></svg
-          >GitHub
-        </a>
-      </div>
-    </header>
-    <main class="wrap">
-      <div class="intro">
-        <div class="info">
-          <div class="pick">
-            <h1 id="heading">Загрузка встречи…</h1>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            <select id="example" aria-label="Выбрать пример встречи"></select>
+    <div class="frame">
+      <header class="top">
+        <strong>Поручения из встреч</strong>
+        <a href="https://github.com/egorov-tech/meeting-tasks">Код на GitHub</a>
+      </header>
+      <main>
+        <div class="head">
+          <div>
+            <h1 id="heading" tabindex="-1">Открываем встречу</h1>
+            <p class="lead" id="lead"></p>
           </div>
-          <div class="meta" id="meta"></div>
+          <div class="tools" id="tools" hidden>
+            <label class="field">Встреча<select id="example"></select></label>
+            <button class="button" id="copy" type="button">Скопировать готовые</button>
+            <button class="link" id="own" type="button">Разобрать свой текст</button>
+          </div>
         </div>
-        <button id="edit" class="outline" type="button"></button>
-      </div>
-      <p id="demo" class="tip" hidden>
-        Это демо на шести вымышленных встречах. Свой текст можно разобрать после
-        <a href="https://github.com/egorov-tech/meeting-tasks#запуск-со-своей-моделью"
-          >запуска со своей моделью</a
-        >.
-      </p>
-      <p id="status" role="status"></p>
-      <form id="form" hidden>
-        <h2>Текст встречи</h2>
-        <label for="text"
-          >Начинайте каждую реплику с новой строки. Перед ней укажите имя и двоеточие.</label
-        >
-        <textarea
-          id="text"
-          rows="10"
-          minlength="20"
-          maxlength="60000"
-          required
-          placeholder="Ольга: Павел, пришли смету до пятницы.&#10;Павел: Хорошо, пришлю."
-        ></textarea>
-        <p class="notice">
-          При разборе текст отправится поставщику модели, настроенному на сервере. Используйте данные,
-          которыми можно делиться.
-        </p>
-        <div class="send">
-          <label>Дата встречи<input id="date" type="date" required /></label>
-          <button id="run" class="primary" type="submit">Найти поручения</button>
-        </div>
-      </form>
-      <div id="workspace">
-        <nav aria-label="Раздел встречи">
-          <button id="to-lines">Расшифровка</button>
-          <button id="to-tasks">Поручения</button>
-        </nav>
-        <div class="desk">
-          <section id="talk" aria-labelledby="talk-title">
-            <div class="bar">
-              <h2 id="talk-title">Расшифровка</h2>
-              <span class="count" id="nlines"></span>
-            </div>
+
+        <form id="form" class="own" hidden>
+          <label class="field" for="text">Текст встречи</label>
+          <p id="text-hint">Каждая реплика с новой строки. Сначала имя и двоеточие, потом слова.</p>
+          <textarea
+            id="text"
+            rows="12"
+            maxlength="60000"
+            required
+            aria-describedby="text-hint form-error"
+            placeholder="Ольга: Павел, пришли смету до пятницы.&#10;Павел: Хорошо, пришлю."
+          ></textarea>
+          <label class="field date">Дата встречи<input id="date" autocomplete="off" required /></label>
+          <p>
+            Текст уйдёт поставщику модели, который настроен на сервере. Вставляйте только то, чем можно
+            делиться.
+          </p>
+          <p id="form-error" class="why" role="alert"></p>
+          <div class="actions">
+            <button class="button" id="run">Найти поручения</button>
+            <button class="link" id="back" type="button">Вернуться к встрече</button>
+          </div>
+        </form>
+
+        <div id="sheet" hidden>
+          <div id="groups"></div>
+          <details id="talk">
+            <summary>Весь разговор</summary>
             <ol id="lines"></ol>
-          </section>
-          <section id="tasks" aria-labelledby="tasks-title">
-            <div class="bar">
-              <h2 id="tasks-title">Поручения</h2>
-              <span class="count" id="ntasks"></span>
-              <button
-                id="copy"
-                class="primary"
-                type="button"
-                aria-label="Скопировать готовые поручения"
-              ></button>
-            </div>
-            <div class="results">
-              <div id="review"></div>
-              <div id="ready"></div>
-              <div id="empty" hidden>
-                <h3>Поручений нет</h3>
-                <p>В этом разговоре не осталось задач для передачи.</p>
-              </div>
-            </div>
-          </section>
+          </details>
         </div>
-        <p class="tip">
-          Выберите поручение, чтобы увидеть исходную реплику. В буфер попадают только готовые поручения.
+      </main>
+      <footer id="demo" hidden>
+        <p>
+          В демо шесть вымышленных встреч, разобранных заранее. Свой текст можно разобрать после
+          <a href="https://github.com/egorov-tech/meeting-tasks#запуск-со-своей-моделью"
+            >запуска со своей моделью</a
+          >.
         </p>
-      </div>
-      <div id="feedback" role="status"></div>
-      <dialog id="manual">
-        <h2>Готовые поручения</h2>
-        <p>Автоматическое копирование недоступно. Скопируйте выделенный текст.</p>
-        <textarea readonly aria-label="Список для копирования" rows="7"></textarea>
-        <form method="dialog"><button class="primary">Закрыть</button></form>
-      </dialog>
-    </main>
+      </footer>
+    </div>
+    <div class="notice" id="notice"><span role="status"></span></div>
+    <dialog id="manual" aria-labelledby="manual-title">
+      <h2 id="manual-title">Готовые поручения</h2>
+      <p>Браузер не дал скопировать сам. Текст выделен, скопируйте его вручную.</p>
+      <textarea readonly aria-label="Список для копирования" rows="7"></textarea>
+      <form method="dialog"><button class="button">Закрыть</button></form>
+    </dialog>
+    <noscript>Для просмотра встреч включите JavaScript.</noscript>
     <script type="module" src="app.js"></script>
   </body>
 </html>
