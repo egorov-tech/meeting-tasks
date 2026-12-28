@@ -37,7 +37,7 @@ function summary() {
 export function draw() {
   $("heading").textContent = meeting.title;
   $("lead").textContent = summary();
-  $("copy").hidden = !readyTasks().length;
+  $("copy").hidden = $("download").hidden = !readyTasks().length;
 
   const unclear = meeting.tasks.filter((task) => task.reasons.length);
   const people = Map.groupBy

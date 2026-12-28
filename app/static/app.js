@@ -1,6 +1,7 @@
 import { enhanceChoice } from "./choice.js";
+import { tasksToCsv } from "./csv.js";
 import { parseDate, showDate, today } from "./dates.js";
-import { $, hideNotice, notify } from "./dom.js";
+import { $, el, hideNotice, notify } from "./dom.js";
 import { draw, readyTasks, showMeeting } from "./sheet.js";
 
 // На GitHub Pages сервера с моделью нет, поэтому там только готовые примеры
@@ -96,6 +97,14 @@ $("copy").onclick = async () => {
     $("manual").showModal();
     area.select();
   }
+};
+
+$("download").onclick = () => {
+  const file = new Blob([tasksToCsv(current, readyTasks())], { type: "text/csv;charset=utf-8" });
+  const link = el("a", { href: URL.createObjectURL(file), download: `Поручения ${current.date}.csv` });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  notify("Готовые поручения сохранены в CSV");
 };
 
 $("date").value = showDate(today());
