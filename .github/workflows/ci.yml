@@ -40,7 +40,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && cd app/static && cp -r index.html base.css choice.css choice.js sheet.css app.js sheet.js dates.js dom.js logo.svg examples.json fonts ../../site
+      - run: mkdir site && cd app/static && cp -r index.html base.css choice.css choice.js sheet.css app.js sheet.js dates.js dom.js mark.svg mark-32.png apple-touch-icon.png examples.json fonts ../../site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
