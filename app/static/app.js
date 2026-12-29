@@ -3,6 +3,7 @@ import { tasksToCsv } from "./csv.js";
 import { parseDate, showDate, today } from "./dates.js";
 import { $, el, hideNotice, notify } from "./dom.js";
 import { draw, readyTasks, showMeeting } from "./sheet.js";
+import { resetSummary } from "./summary.js";
 
 // На GitHub Pages сервера с моделью нет, поэтому там только готовые примеры
 const demo = location.hostname.endsWith("github.io");
@@ -14,6 +15,7 @@ function open(data) {
   current = data;
   hideNotice();
   showMeeting(data);
+  resetSummary(data);
   showForm(false);
 }
 
@@ -72,7 +74,7 @@ $("form").onsubmit = async (event) => {
     }
     $("example").value = "";
     examplePicker.sync();
-    open({ ...data, date, title: "Моя встреча" });
+    open({ ...data, date, title: "Моя встреча", transcript });
     $("heading").focus();
   } catch (error) {
     const reason = error instanceof TypeError ? "Сервер не отвечает" : error.message;
@@ -109,9 +111,16 @@ $("download").onclick = () => {
 
 $("date").value = showDate(today());
 try {
-  const response = await fetch("examples.json");
-  if (!response.ok) throw new Error();
-  const examples = await response.json();
+  const load = async (name) => {
+    const response = await fetch(name);
+    if (!response.ok) throw new Error();
+    return response.json();
+  };
+  const [meetings, { model, date, meetings: answers }] = await Promise.all([
+    load("examples.json"),
+    load("summaries.json"),
+  ]);
+  const examples = meetings.map((item) => ({ ...item, recorded: { model, date, parts: answers[item.title] } }));
   const placeholder = new Option("Выберите пример", "");
   placeholder.disabled = true;
   $("example").append(placeholder, ...examples.map((item, index) => new Option(item.title, index)));

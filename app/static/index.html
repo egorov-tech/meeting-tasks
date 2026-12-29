@@ -66,6 +66,16 @@
 
         <div id="sheet" hidden>
           <div id="groups"></div>
+          <section class="group summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Итоги</h2>
+            <div class="summary-body">
+              <p class="summary-note" id="summary-note"></p>
+              <div class="prose" id="summary-text"></div>
+              <p class="why" id="summary-error" role="alert"></p>
+              <button class="link" id="summary-run" type="button">Собрать итоги</button>
+              <span class="unseen" id="summary-status" role="status"></span>
+            </div>
+          </section>
           <details id="talk">
             <summary>Весь разговор</summary>
             <ol id="lines"></ol>
